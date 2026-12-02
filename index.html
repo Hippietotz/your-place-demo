@@ -1,336 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Place Tavern &amp; Grill | Cold Drinks, Hot Food &amp; Good Times</title>
-  <style>
-    :root {
-      --bg-dark: #111317;
-      --bg-card: #1a1d24;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --border: #2b303c;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-    .demo-ribbon {
-      background: var(--accent);
-      color: #111317;
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      letter-spacing: 0.3px;
-    }
-    header {
-      background: rgba(17, 19, 23, 0.95);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-    }
-    .nav-container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-main);
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
-    .logo span { color: var(--accent); }
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--accent); }
-    .hero {
-      background: linear-gradient(rgba(17, 19, 23, 0.78), rgba(17, 19, 23, 0.92)),
-        url('https://unsplash.com') center/cover no-repeat;
-      padding: 85px 20px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 5px 14px;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 28px;
-      color: #d1d5db;
-      font-size: 1.1rem;
-    }
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-block;
-      padding: 13px 26px;
-      border-radius: 8px;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 1rem;
-      transition: all 0.2s;
-    }
-    .btn-primary { background: var(--accent); color: #111317; }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-    .info-strip {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 20px;
-    }
-    .info-grid {
-      max-width: 1050px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      text-align: center;
-    }
-    .info-item strong {
-      display: block;
-      color: var(--accent);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 4px;
-    }
-    .info-item span, .info-item a {
-      color: var(--text-main);
-      font-size: 0.98rem;
-      text-decoration: none;
-    }
-    section {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 65px 20px;
-    }
-    .section-title { text-align: center; margin-bottom: 36px; }
-    .section-title h2 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
-    .section-title p { color: var(--text-muted); font-size: 1rem; }
-    .menu-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-    }
-    .tab-btn {
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 10px 20px;
-      border-radius: 50px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--accent);
-      color: #111317;
-      border-color: var(--accent);
-    }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-    .menu-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      transition: border-color 0.2s;
-    }
-    .menu-card:hover { border-color: var(--accent); }
-    .menu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-    .menu-header h3 { font-size: 1.12rem; font-weight: 700; }
-    .price { color: var(--accent); font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
-    .menu-card p { color: var(--text-muted); font-size: 0.92rem; }
-    .tag {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 4px;
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--accent);
-    }
-    .specials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-    }
-    .special-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 22px;
-    }
-    .special-card .day {
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
-    }
-    .special-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .special-card p { color: var(--text-muted); font-size: 0.92rem; }
-    .contact-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-      align-items: center;
-    }
-    .hours-list { list-style: none; margin-top: 12px; }
-    .hours-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      color: #d1d5db;
-      font-size: 0.95rem;
-    }
-    .hours-list li:last-child { border-bottom: none; }
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 30px 20px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    @media (max-width: 600px) {
-      nav { width: 100%; display: flex; justify-content: space-between; }
-      nav a { margin-left: 0; font-size: 0.88rem; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Place Tavern &amp; Grill | Cold Drinks, Hot Food, Good Times</title>
+<meta name="description" content="Demo website for a tavern, bar & grill. Built by CipherForge." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0b0a0c; --card:#161317; --line:#2a2329;
+    --amber:#ffb627; --ember:#ff5a1f; --neon:#ff2e63; --cyan:#3de0ff;
+    --text:#f5efe6; --muted:#b4a99c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.6;overflow-x:hidden}
+  a{color:inherit}
+  .ribbon{background:linear-gradient(90deg,var(--neon),var(--ember),var(--amber));color:#120a05;text-align:center;font-weight:800;font-size:.8rem;padding:7px 12px;letter-spacing:.4px}
+  .ribbon a{font-weight:800}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(11,10,12,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1100px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:"Bebas Neue",sans-serif;font-size:1.9rem;letter-spacing:1.5px;text-decoration:none}
+  .brand span{color:var(--amber);text-shadow:0 0 12px rgba(255,182,39,.6)}
+  .nav nav a{text-decoration:none;color:var(--muted);font-weight:600;margin-left:20px;font-size:.95rem;transition:color .2s}
+  .nav nav a:hover{color:var(--amber)}
+  .nav .call{background:var(--amber);color:#120a05;padding:8px 16px;border-radius:999px;font-weight:800}
+  .nav .call:hover{color:#120a05;filter:brightness(1.1)}
+
+  /* HERO */
+  .hero{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;padding:80px 20px;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 20% 20%,rgba(255,46,99,.28),transparent 55%),
+      radial-gradient(ellipse at 80% 30%,rgba(255,182,39,.25),transparent 55%),
+      radial-gradient(ellipse at 50% 100%,rgba(255,90,31,.35),transparent 60%),
+      linear-gradient(180deg,#120c10,#0b0a0c)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 90px);pointer-events:none}
+  .embers span{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--ember);opacity:0;animation:rise 7s linear infinite}
+  @keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.9}100%{transform:translateY(-95vh) scale(.3);opacity:0}}
+  .open-sign{display:inline-block;font-family:Pacifico,cursive;font-size:1.4rem;color:var(--neon);border:2px solid var(--neon);border-radius:14px;padding:2px 18px;margin-bottom:22px;
+    text-shadow:0 0 6px var(--neon),0 0 18px var(--neon);box-shadow:0 0 10px var(--neon),inset 0 0 10px rgba(255,46,99,.5);animation:flicker 4s infinite}
+  @keyframes flicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
+  .hero h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(3.4rem,11vw,8.5rem);line-height:.9;letter-spacing:2px;position:relative}
+  .hero h1 .glow{color:var(--amber);text-shadow:0 0 8px rgba(255,182,39,.8),0 0 30px rgba(255,90,31,.6),0 0 70px rgba(255,90,31,.35)}
+  .hero p{max-width:620px;margin:22px auto 32px;color:#e6dccf;font-size:1.12rem}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:999px;transition:transform .2s,box-shadow .2s,filter .2s}
+  .btn-hot{background:linear-gradient(90deg,var(--ember),var(--amber));color:#120a05;box-shadow:0 8px 30px rgba(255,90,31,.45)}
+  .btn-hot:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,90,31,.6)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.18);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 18px rgba(61,224,255,.35)}
+
+  /* TICKER */
+  .ticker{background:var(--amber);color:#120a05;overflow:hidden;white-space:nowrap;border-block:3px solid #120a05}
+  .ticker-track{display:inline-block;padding:12px 0;font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:1.5px;animation:scroll 28s linear infinite}
+  .ticker-track span{margin:0 28px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{max-width:1100px;margin:auto;padding:80px 20px}
+  .title{text-align:center;margin-bottom:42px}
+  .title small{color:var(--neon);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+  .title h2{font-family:"Bebas Neue",sans-serif;font-size:clamp(2.4rem,6vw,3.6rem);letter-spacing:1.5px;line-height:1}
+  .title p{color:var(--muted);margin-top:8px}
+
+  /* FAVORITES */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .fav{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .fav:hover{transform:translateY(-6px);border-color:var(--amber);box-shadow:0 14px 40px rgba(255,90,31,.18)}
+  .fav .ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(135deg,rgba(255,90,31,.25),rgba(255,182,39,.15));margin-bottom:16px}
+  .fav h3{font-size:1.2rem;margin-bottom:6px}
+  .fav p{color:var(--muted);font-size:.93rem}
+  .fav .price{position:absolute;top:22px;right:22px;font-family:"Bebas Neue",sans-serif;font-size:1.7rem;color:var(--amber)}
+  .center{text-align:center;margin-top:36px}
+
+  /* SPECIALS */
+  .specials{background:linear-gradient(180deg,transparent,rgba(255,46,99,.06),transparent)}
+  .week{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;transition:border-color .2s}
+  .day:hover{border-color:var(--neon)}
+  .day b{display:block;font-family:"Bebas Neue",sans-serif;font-size:1.6rem;letter-spacing:1px;color:var(--neon);text-shadow:0 0 10px rgba(255,46,99,.5)}
+  .day span{color:#e6dccf;font-size:.92rem}
+
+  /* EVENTS */
+  .events{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .event{border-radius:18px;padding:30px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:1px solid var(--line)}
+  .event.a{background:linear-gradient(135deg,#3a0d1c,#120a0f)}
+  .event.b{background:linear-gradient(135deg,#3b2205,#120d07)}
+  .event.c{background:linear-gradient(135deg,#06303a,#071216)}
+  .event .when{font-weight:800;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber)}
+  .event h3{font-family:"Bebas Neue",sans-serif;font-size:2.1rem;letter-spacing:1px;line-height:1.05;margin:4px 0}
+  .event p{color:#d9cfc2;font-size:.93rem}
+
+  /* VISIT */
+  .visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px}
+  .box h3{font-family:"Bebas Neue",sans-serif;font-size:1.9rem;letter-spacing:1px;margin-bottom:10px}
+  .hours li{list-style:none;display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);color:#e6dccf}
+  .hours li:last-child{border:0}
+  .hours li b{color:var(--amber)}
+  .contact p{margin:8px 0;color:#e6dccf}
+  .contact a{color:var(--amber);font-weight:700;text-decoration:none}
+  .map{margin-top:16px;height:160px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:.9rem;
+    background:repeating-linear-gradient(45deg,#1b171c 0 14px,#19151a 14px 28px)}
+
+  footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;color:var(--muted);font-size:.9rem}
+  footer .brand{display:block;margin-bottom:8px}
+  footer a{color:var(--amber);font-weight:700;text-decoration:none}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:640px){.nav nav a:not(.call){display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-  <div class="demo-ribbon">
-    LIVE WEBSITE DEMO — Built by CipherForge.net | Imagine YOUR Business Here!
+<div class="ribbon">⚡ LIVE WEBSITE DEMO — Built by <a href="https://cipherforge.net">CipherForge</a> · Imagine YOUR bar here!</div>
+
+<header>
+  <div class="nav">
+    <a href="#" class="brand">YOUR <span>PLACE</span></a>
+    <nav>
+      <a href="menu.html">Menu</a>
+      <a href="#specials">Specials</a>
+      <a href="#events">Events</a>
+      <a href="#visit">Visit</a>
+      <a href="tel:5555551234" class="call">Call Now</a>
+    </nav>
   </div>
+</header>
 
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">YOUR <span>PLACE</span></a>
-      <nav>
-        <a href="#menu">Menu</a>
-        <a href="#specials">Specials &amp; Events</a>
-        <a href="#visit">Hours &amp; Location</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="hero">
-    <div class="hero-badge">Local Tavern &amp; Kitchen</div>
-    <h1>Cold Drinks. Hot Food.<br>Always a Good Time.</h1>
-    <p>Your neighborhood spot for ice-cold drafts, stacked burgers, wings, and live weekend entertainment right in the heart of town.</p>
-    <div class="hero-buttons">
-      <a href="#menu" class="btn btn-primary">View Full Menu</a>
-      <a href="tel:5555551234" class="btn btn-outline">Call Carryout: (555) 555-1234</a>
-    </div>
-  </div>
-
-  <div class="info-strip">
-    <div class="info-grid">
-      <div class="info-item">
-        <strong>Location</strong>
-        <span>123 Main Street, Hometown, OH</span>
-      </div>
-      <div class="info-item">
-        <strong>Call / Carryout</strong>
-        <a href="tel:5555551234">(555) 555-1234</a>
-      </div>
-      <div class="info-item">
-        <strong>Kitchen Hours</strong>
-        <span>Daily: 11:00 AM – 10:00 PM</span>
-      </div>
-      <div class="info-item">
-        <strong>Happy Hour</strong>
-        <span>Mon–Fri: 3:00 PM – 6:00 PM</span>
-      </div>
+<div class="hero">
+  <div class="embers" aria-hidden="true"></div>
+  <div style="position:relative">
+    <div class="open-sign">We're Open</div>
+    <h1>Cold Drinks.<br><span class="glow">Hot Food.</span><br>Good Times.</h1>
+    <p>Your neighborhood tavern for ice-cold drafts, smash burgers, fall-off-the-bone wings, and live music every weekend.</p>
+    <div class="btns">
+      <a href="menu.html" class="btn btn-hot">🍔 View the Menu</a>
+      <a href="tel:5555551234" class="btn btn-ghost">📞 Carryout (555) 555-1234</a>
     </div>
   </div>
+</div>
 
-  <section id="menu">
-    <div class="section-title">
-      <h2>Pub Favorites &amp; Menu</h2>
-      <p>Made fresh to order. Tap a category below to browse.</p>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>🍺 $3 Domestic Drafts 3–6 PM</span><span>🔥 Wing Wednesday 75¢ Wings</span><span>🎸 Live Music Fri &amp; Sat</span><span>🏈 Every Game On 12 TVs</span><span>🎤 Karaoke Thursdays</span>
+    <span>🍺 $3 Domestic Drafts 3–6 PM</span><span>🔥 Wing Wednesday 75¢ Wings</span><span>🎸 Live Music Fri &amp; Sat</span><span>🏈 Every Game On 12 TVs</span><span>🎤 Karaoke Thursdays</span>
+  </div>
+</div>
+
+<section id="favorites">
+  <div class="title reveal">
+    <small>Fan Favorites</small>
+    <h2>What Everyone's Ordering</h2>
+    <p>Made fresh, served hot, never frozen.</p>
+  </div>
+  <div class="grid">
+    <div class="fav reveal"><div class="ico">🍗</div><span class="price">$13.99</span><h3>Jumbo Wings</h3><p>10 wings tossed in buffalo, garlic parm, honey BBQ or our Fire Sauce.</p></div>
+    <div class="fav reveal"><div class="ico">🍔</div><span class="price">$14.49</span><h3>Tavern Smash Burger</h3><p>Double smashed patties, American cheese, pickles and house sauce.</p></div>
+    <div class="fav reveal"><div class="ico">🧀</div><span class="price">$10.99</span><h3>Loaded Tavern Fries</h3><p>Beer cheese, bacon, jalapeños and green onion. Built for sharing.</p></div>
+    <div class="fav reveal"><div class="ico">🍺</div><span class="price">$5.50</span><h3>Local Craft Drafts</h3><p>16 rotating taps from Ohio breweries, poured ice-cold.</p></div>
+  </div>
+  <div class="center reveal"><a href="menu.html" class="btn btn-hot">See the Full Menu →</a></div>
+</section>
+
+<section id="specials" class="specials">
+  <div class="title reveal">
+    <small>Every Day Something</small>
+    <h2>Daily Specials</h2>
+  </div>
+  <div class="week">
+    <div class="day reveal"><b>Mon</b><span>$8 Burger Night</span></div>
+    <div class="day reveal"><b>Tue</b><span>Taco Tuesday &amp; $4 Margs</span></div>
+    <div class="day reveal"><b>Wed</b><span>75¢ Wings</span></div>
+    <div class="day reveal"><b>Thu</b><span>Karaoke + $2 Off Pitchers</span></div>
+    <div class="day reveal"><b>Fri</b><span>Fish Fry &amp; Live Band</span></div>
+    <div class="day reveal"><b>Sat</b><span>Live Music &amp; Late Kitchen</span></div>
+    <div class="day reveal"><b>Sun</b><span>Game Day Buckets</span></div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="title reveal">
+    <small>Don't Miss It</small>
+    <h2>Upcoming Events</h2>
+  </div>
+  <div class="events">
+    <div class="event a reveal"><span class="when">Fri · 9 PM</span><h3>The Rusty Hinges</h3><p>Classic rock covers all night. No cover charge.</p></div>
+    <div class="event b reveal"><span class="when">Sun · Kickoff</span><h3>Game Day HQ</h3><p>Every game on 12 TVs, bucket specials and wing platters.</p></div>
+    <div class="event c reveal"><span class="when">Thu · 8 PM</span><h3>Karaoke Night</h3><p>Grab the mic. Best performance wins a $25 tab.</p></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="title reveal">
+    <small>Come On In</small>
+    <h2>Hours &amp; Location</h2>
+  </div>
+  <div class="visit">
+    <div class="box reveal">
+      <h3>Hours</h3>
+      <ul class="hours">
+        <li>Mon – Thu <b>11 AM – 12 AM</b></li>
+        <li>Fri – Sat <b>11 AM – 2 AM</b></li>
+        <li>Sunday <b>11 AM – 11 PM</b></li>
+        <li>Kitchen <b>Until 10 PM daily</b></li>
+        <li>Happy Hour <b>Mon–Fri 3–6 PM</b></li>
+      </ul>
     </div>
-
-    <div class="menu-tabs">
-      <button class="tab-btn active" onclick="filterMenu('all', this)">All Items</button>
-      <button class="tab-btn" onclick="filterMenu('starters', this)">Starters &amp; Wings</button>
-      <button class="tab-btn" onclick="filterMenu('burgers', this)">Burgers &amp; Handhelds</button>
-      <button class="tab-btn" onclick="filterMenu('drinks', this)">Drafts &amp; Drinks</button>
+    <div class="box contact reveal">
+      <h3>Find Us</h3>
+      <p>📍 123 Main Street, Hometown, OH</p>
+      <p>📞 <a href="tel:5555551234">(555) 555-1234</a></p>
+      <p>🎉 Private parties &amp; group events welcome!</p>
+      <div class="map">[ Google Map goes here ]</div>
     </div>
+  </div>
+</section>
 
-    <div class="menu-grid">
-      <div class="menu-card" data-category="starters">
-        <div class="menu-header">
-          <h3>Jumbo Tavern Wings (10 pc)</h3>
-          <span class="price">$13.99</span>
-        </div>
+<footer>
+  <span class="brand">YOUR <span>PLACE</span></span>
+  © 2026 Your Place Tavern &amp; Grill · Demo site — names, prices and events are examples.<br>
+  Want a site like this for your business? <a href="https://cipherforge.net">CipherForge.net</a>
+</footer>
+
+<script>
+  // floating embers
+  const e = document.querySelector('.embers');
+  for (let i = 0; i < 24; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 7 + 's';
+    s.style.animationDuration = 5 + Math.random() * 5 + 's';
+    e.appendChild(s);
+  }
+  // fade-in on scroll
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
