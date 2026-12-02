@@ -8,32 +8,20 @@
     :root {
       --bg-dark: #111317;
       --bg-card: #1a1d24;
-      --bg-card-hover: #222630;
       --accent: #f59e0b;
       --accent-hover: #d97706;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2b303c;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.6;
     }
-
-    /* Demo Banner */
     .demo-ribbon {
       background: var(--accent);
       color: #111317;
@@ -43,8 +31,6 @@
       padding: 6px 12px;
       letter-spacing: 0.3px;
     }
-
-    /* Navigation */
     header {
       background: rgba(17, 19, 23, 0.95);
       border-bottom: 1px solid var(--border);
@@ -53,7 +39,6 @@
       z-index: 100;
       backdrop-filter: blur(8px);
     }
-
     .nav-container {
       max-width: 1050px;
       margin: 0 auto;
@@ -64,7 +49,6 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     .logo {
       font-size: 1.35rem;
       font-weight: 800;
@@ -72,11 +56,7 @@
       text-decoration: none;
       letter-spacing: -0.5px;
     }
-
-    .logo span {
-      color: var(--accent);
-    }
-
+    .logo span { color: var(--accent); }
     nav a {
       color: var(--text-muted);
       text-decoration: none;
@@ -85,12 +65,7 @@
       font-weight: 600;
       transition: color 0.2s;
     }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    /* Hero Section */
+    nav a:hover { color: var(--accent); }
     .hero {
       background: linear-gradient(rgba(17, 19, 23, 0.78), rgba(17, 19, 23, 0.92)),
         url('https://unsplash.com') center/cover no-repeat;
@@ -98,7 +73,6 @@
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
-
     .hero-badge {
       display: inline-block;
       background: rgba(245, 158, 11, 0.15);
@@ -112,28 +86,24 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
     }
-
     .hero h1 {
       font-size: clamp(2.2rem, 5vw, 3.5rem);
       font-weight: 900;
       line-height: 1.15;
       margin-bottom: 16px;
     }
-
     .hero p {
       max-width: 620px;
       margin: 0 auto 28px;
       color: #d1d5db;
       font-size: 1.1rem;
     }
-
     .hero-buttons {
       display: flex;
       justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
     }
-
     .btn {
       display: inline-block;
       padding: 13px 26px;
@@ -143,35 +113,19 @@
       font-size: 1rem;
       transition: all 0.2s;
     }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #111317;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
+    .btn-primary { background: var(--accent); color: #111317; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-outline {
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
       border: 1px solid var(--border);
     }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Quick Info Strip */
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
     .info-strip {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
       padding: 20px;
     }
-
     .info-grid {
       max-width: 1050px;
       margin: 0 auto;
@@ -180,7 +134,6 @@
       gap: 16px;
       text-align: center;
     }
-
     .info-item strong {
       display: block;
       color: var(--accent);
@@ -189,37 +142,19 @@
       letter-spacing: 0.6px;
       margin-bottom: 4px;
     }
-
     .info-item span, .info-item a {
       color: var(--text-main);
       font-size: 0.98rem;
       text-decoration: none;
     }
-
-    /* Main Container */
     section {
       max-width: 1050px;
       margin: 0 auto;
       padding: 65px 20px;
     }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .section-title h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .section-title p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    /* Menu Tabs */
+    .section-title { text-align: center; margin-bottom: 36px; }
+    .section-title h2 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .section-title p { color: var(--text-muted); font-size: 1rem; }
     .menu-tabs {
       display: flex;
       justify-content: center;
@@ -227,7 +162,6 @@
       flex-wrap: wrap;
       margin-bottom: 30px;
     }
-
     .tab-btn {
       background: var(--bg-card);
       color: var(--text-muted);
@@ -239,19 +173,16 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
     .tab-btn.active, .tab-btn:hover {
       background: var(--accent);
       color: #111317;
       border-color: var(--accent);
     }
-
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
-
     .menu-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -259,11 +190,7 @@
       padding: 20px;
       transition: border-color 0.2s;
     }
-
-    .menu-card:hover {
-      border-color: var(--accent);
-    }
-
+    .menu-card:hover { border-color: var(--accent); }
     .menu-header {
       display: flex;
       justify-content: space-between;
@@ -271,24 +198,9 @@
       gap: 12px;
       margin-bottom: 8px;
     }
-
-    .menu-header h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-    }
-
-    .price {
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 1.05rem;
-      white-space: nowrap;
-    }
-
-    .menu-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
+    .menu-header h3 { font-size: 1.12rem; font-weight: 700; }
+    .price { color: var(--accent); font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+    .menu-card p { color: var(--text-muted); font-size: 0.92rem; }
     .tag {
       display: inline-block;
       margin-top: 10px;
@@ -299,14 +211,11 @@
       background: rgba(245, 158, 11, 0.14);
       color: var(--accent);
     }
-
-    /* Weekly Specials & Events */
     .specials-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 18px;
     }
-
     .special-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -314,7 +223,6 @@
       border-radius: 10px;
       padding: 22px;
     }
-
     .special-card .day {
       color: var(--accent);
       font-weight: 800;
@@ -323,18 +231,8 @@
       letter-spacing: 0.6px;
       margin-bottom: 6px;
     }
-
-    .special-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .special-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    /* Location & Hours */
+    .special-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .special-card p { color: var(--text-muted); font-size: 0.92rem; }
     .contact-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -345,12 +243,7 @@
       gap: 30px;
       align-items: center;
     }
-
-    .hours-list {
-      list-style: none;
-      margin-top: 12px;
-    }
-
+    .hours-list { list-style: none; margin-top: 12px; }
     .hours-list li {
       display: flex;
       justify-content: space-between;
@@ -359,12 +252,7 @@
       color: #d1d5db;
       font-size: 0.95rem;
     }
-
-    .hours-list li:last-child {
-      border-bottom: none;
-    }
-
-    /* Footer */
+    .hours-list li:last-child { border-bottom: none; }
     footer {
       border-top: 1px solid var(--border);
       text-align: center;
@@ -372,23 +260,10 @@
       color: var(--text-muted);
       font-size: 0.9rem;
     }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
     @media (max-width: 600px) {
-      nav {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-      }
-      nav a {
-        margin-left: 0;
-        font-size: 0.88rem;
-      }
+      nav { width: 100%; display: flex; justify-content: space-between; }
+      nav a { margin-left: 0; font-size: 0.88rem; }
     }
   </style>
 </head>
@@ -445,3 +320,17 @@
       <h2>Pub Favorites &amp; Menu</h2>
       <p>Made fresh to order. Tap a category below to browse.</p>
     </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">All Items</button>
+      <button class="tab-btn" onclick="filterMenu('starters', this)">Starters &amp; Wings</button>
+      <button class="tab-btn" onclick="filterMenu('burgers', this)">Burgers &amp; Handhelds</button>
+      <button class="tab-btn" onclick="filterMenu('drinks', this)">Drafts &amp; Drinks</button>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card" data-category="starters">
+        <div class="menu-header">
+          <h3>Jumbo Tavern Wings (10 pc)</h3>
+          <span class="price">$13.99</span>
+        </div>
