@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Place Tavern &amp; Grill | Cold Drinks, Hot Food &amp; Good Times</title>
+  <style>
+    :root {
+      --bg-dark: #111317;
+      --bg-card: #1a1d24;
+      --bg-card-hover: #222630;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2b303c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Demo Banner */
+    .demo-ribbon {
+      background: var(--accent);
+      color: #111317;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Navigation */
+    header {
+      background: rgba(17, 19, 23, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(17, 19, 23, 0.78), rgba(17, 19, 23, 0.92)),
+        url('https://unsplash.com') center/cover no-repeat;
+      padding: 85px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: #d1d5db;
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111317;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Quick Info Strip */
+    .info-strip {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .info-grid {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      text-align: center;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .info-item span, .info-item a {
+      color: var(--text-main);
+      font-size: 0.98rem;
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    section {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 65px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Menu Tabs */
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      color: #111317;
+      border-color: var(--accent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .menu-card:hover {
+      border-color: var(--accent);
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .menu-header h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .price {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .menu-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent);
+    }
+
+    /* Weekly Specials & Events */
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .special-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .special-card .day {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .special-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .special-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Location & Hours */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hours-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    .hours-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+      }
+      nav a {
+        margin-left: 0;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-ribbon">
+    LIVE WEBSITE DEMO — Built by CipherForge.net | Imagine YOUR Business Here!
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">YOUR <span>PLACE</span></a>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#specials">Specials &amp; Events</a>
+        <a href="#visit">Hours &amp; Location</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-badge">Local Tavern &amp; Kitchen</div>
+    <h1>Cold Drinks. Hot Food.<br>Always a Good Time.</h1>
+    <p>Your neighborhood spot for ice-cold drafts, stacked burgers, wings, and live weekend entertainment right in the heart of town.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-primary">View Full Menu</a>
+      <a href="tel:5555551234" class="btn btn-outline">Call Carryout: (555) 555-1234</a>
+    </div>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>Location</strong>
+        <span>123 Main Street, Hometown, OH</span>
+      </div>
+      <div class="info-item">
+        <strong>Call / Carryout</strong>
+        <a href="tel:5555551234">(555) 555-1234</a>
+      </div>
+      <div class="info-item">
+        <strong>Kitchen Hours</strong>
+        <span>Daily: 11:00 AM – 10:00 PM</span>
+      </div>
+      <div class="info-item">
+        <strong>Happy Hour</strong>
+        <span>Mon–Fri: 3:00 PM – 6:00 PM</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="section-title">
+      <h2>Pub Favorites &amp; Menu</h2>
+      <p>Made fresh to order. Tap a category below to browse.</p>
+    </div>
